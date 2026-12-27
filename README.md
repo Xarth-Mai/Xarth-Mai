@@ -2,6 +2,6 @@
 
 🌐 **Homepage**: https://lzzz.ink
 
-[![GitHub stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Xarth-Mai&theme=material_palenight)](https://github.com/vn7n24fzkq/github-profile-summary-cards)
+[![GitHub stats](https://raw.githubusercontent.com/Xarth-Mai/Xarth-Mai/profile-assets/stats.svg)](https://github.com/stats-organization/github-readme-stats-action)
 
-[![Top Languages by Repo](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Xarth-Mai&theme=material_palenight)](https://github.com/vn7n24fzkq/github-profile-summary-cards)
+[![Top Langs](https://raw.githubusercontent.com/Xarth-Mai/Xarth-Mai/profile-assets/top-langs.svg)](https://github.com/stats-organization/github-readme-stats-action)
