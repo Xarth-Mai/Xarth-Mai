@@ -14,10 +14,19 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Covers up to 15m scheduled jitter plus 10m generation budget.
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
+      - name: Random delay for scheduled run
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          delay=$(shuf -i 0-900 -n 1)
+          echo "Scheduled run: waiting ${delay}s"
+          sleep "$delay"
+
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
