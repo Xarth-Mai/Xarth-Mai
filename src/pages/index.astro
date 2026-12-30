@@ -8,15 +8,17 @@ const posts = (await getCollection('blog', ({data}) => !data.draft))
 const date = (v: Date) => v.toISOString().slice(0,10);
 ---
 <Base title="Xarth — Agent & Backend Engineering">
-  <section class="hero" lang="en">
+  <section class="hero">
     <div class="hero-content">
       <div>
-        <h1>Hey, I'm <em>Xarth.</em></h1>
-        <p class="hero-role">Agent infrastructure &amp; backend engineering.</p>
-        <p class="hero-copy">Building practical, lasting products with agents, backend systems and Linux tools.</p>
-        <div class="hero-links"><a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="secondary" href="https://github.com/Xarth-Mai">GitHub ↗</a></div>
+        <h1 lang="en">Hey, I'm <em>Xarth.</em></h1>
+        <div class="hero-links"><a class="primary" href="#projects" data-en="Explore projects ↓">查看项目 ↓</a><a class="secondary" href="https://github.com/Xarth-Mai">GitHub ↗</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="hero-glyph">X<span>.</span></div></div>
+      <a class="hero-stats" href="https://github.com/Xarth-Mai" aria-label="GitHub 统计" data-en-label="GitHub profile statistics"><img data-profile-stats src="/profile/stats.svg?lang=zh" width="467" height="195" alt="GitHub profile statistics" decoding="async" /></a>
+    </div>
+    <div class="hero-language" id="hero-language">
+      <div id="language-bar" class="language-bar" role="img" aria-label="GitHub repository languages"></div>
+      <div id="language-legend" class="language-legend" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -37,14 +39,6 @@ const date = (v: Date) => v.toISOString().slice(0,10);
     </div>
   </section>
 
-  <section class="section profile-section" id="profile">
-    <div class="section-head"><h2 data-en="GitHub activity">GitHub 动态</h2></div>
-    <div class="profile-stats">
-      <a href="https://github.com/Xarth-Mai" aria-label="GitHub 统计" data-en-label="GitHub profile statistics"><img src="/profile/stats.svg" alt="GitHub contribution statistics" width="467" height="195" loading="lazy" decoding="async" /></a>
-      <a href="https://github.com/Xarth-Mai?tab=repositories" aria-label="语言统计" data-en-label="Repository language statistics"><img src="/profile/top-langs.svg" alt="GitHub repository languages" width="300" height="285" loading="lazy" decoding="async" /></a>
-    </div>
-  </section>
-
   <section id="blog" class="section blog-section">
     <div class="section-head"><h2 data-en="Blog">博客</h2></div>
     <div class="post-list">
@@ -58,3 +52,39 @@ const date = (v: Date) => v.toISOString().slice(0,10);
     </div>
   </section>
 </Base>
+<script>
+  const bar = document.querySelector<HTMLElement>('#language-bar')!;
+  const legend = document.querySelector<HTMLElement>('#language-legend')!;
+  async function renderLanguages() {
+    try {
+      const response = await fetch('/profile/top-langs.svg');
+      if (!response.ok) return;
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      const languages = [...svg.querySelectorAll('[data-testid="lang-name"]')].flatMap(node => {
+        const name = node.textContent?.trim() || '';
+        const percent = node.nextElementSibling?.textContent?.trim().match(/^([\d.]+)%$/);
+        const color = node.parentElement?.querySelector('[data-testid="lang-progress"] rect')?.getAttribute('fill') || '';
+        const value = Number(percent?.[1]);
+        return name && Number.isFinite(value) && value > 0 && value <= 100 && /^#[\da-f]{6}$/i.test(color) ? [{name, value, color}] : [];
+      });
+      if (!languages.length) return;
+      const total=languages.reduce((sum, language)=>sum+language.value,0);
+      if (total < 99.5) languages.push({name:'Other',value:100-total,color:'#566071'});
+      bar.setAttribute('aria-label', languages.map(({name,value})=>`${name} ${value.toFixed(2)}%`).join(', '));
+      for(const {name,value,color} of languages) {
+        const segment=document.createElement('span');
+        segment.style.flexGrow=String(value);
+        segment.style.backgroundColor=color;
+        segment.title=`${name} ${value.toFixed(2)}%`;
+        bar.append(segment);
+        const label=document.createElement('span');
+        const dot=document.createElement('i');
+        dot.style.backgroundColor=color;
+        label.append(dot, `${name} ${value.toFixed(2)}%`);
+        legend.append(label);
+      }
+      bar.classList.add('loaded');
+    } catch { /* Keep the quiet divider if charts are unavailable. */ }
+  }
+  void renderLanguages();
+</script>

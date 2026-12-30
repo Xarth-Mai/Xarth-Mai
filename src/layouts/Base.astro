@@ -54,6 +54,12 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
       root.lang = root.dataset.article === 'true' || locale === 'zh' ? 'zh-CN' : 'en';
       textNodes.forEach(({node, zh, en}) => node.textContent = locale === 'zh' ? zh : en);
       labels.forEach(({node, zh, en}) => node.setAttribute('aria-label', locale === 'zh' ? zh : en));
+      const stats = document.querySelector<HTMLImageElement>('[data-profile-stats]');
+      if (stats) {
+        const url = '/profile/stats.svg?lang=' + locale;
+        if (stats.getAttribute('src') !== url) stats.setAttribute('src', url);
+        stats.alt = locale === 'zh' ? 'GitHub 个人统计' : 'GitHub profile statistics';
+      }
       toggle.textContent = locale === 'zh' ? 'EN' : '中文';
       toggle.lang = locale === 'zh' ? 'en' : 'zh-CN';
       toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换为中文');
