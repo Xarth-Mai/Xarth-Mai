@@ -2,6 +2,8 @@
 
 Personal portfolio and Markdown blog hosted as static assets on Cloudflare.
 
+Visual direction: [Editorial Light × Sakura](DESIGN.md).
+
 - `src/data/projects.ts`: curated project cards, with public URL as the only project identity
 - `src/content/blog/*.md`: posts; frontmatter fields `title`, `description`, `published`, optional `developed` (development milestone), `tags`, optional `draft`
 - `src/diagrams/*.mmd`: Mermaid diagram source; rendered SVGs in `public/diagrams/` (no browser-side diagram runtime).

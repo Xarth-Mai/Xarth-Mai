@@ -5,11 +5,11 @@ const isHome = Astro.url.pathname === '/';
 const isArticle = Astro.url.pathname.startsWith('/blog/');
 ---
 <!doctype html>
-<html lang="zh-CN" data-article={isArticle ? "true" : "false"}>
+<html lang="zh-CN" data-article={isArticle ? 'true' : 'false'}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#111318" />
+  <meta name="theme-color" content="#f7f5f0" />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -30,19 +30,38 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">跳到内容</a>
-  <header class="header wrap">
-    <a class="brand" href="/" aria-label="Xarth 首页" data-en-label="Xarth home"><span class="brand-mark" aria-hidden="true">x</span><span>Xarth<span class="muted">.</span></span></a>
-    <nav aria-label="主导航" data-en-label="Main navigation">
-      <a href="/#projects" data-en="Projects">项目</a>
-      <a href="/#blog" data-en="Blog">博客</a>
-      <button class="language-switch" id="language-switch" type="button" hidden>EN</button>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Xarth 首页" data-en-label="Xarth home">
+        <svg class="sakura-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 12 C10.4 8.8 10.6 5.2 12 3.8 C13.4 5.2 13.6 8.8 12 12 Z" />
+          <path d="M12 12 C15.2 10.4 18.8 10.6 20.2 12 C18.8 13.4 15.2 13.6 12 12 Z" transform="rotate(-18 12 12)" />
+          <path d="M12 12 C15.2 10.4 18.8 10.6 20.2 12 C18.8 13.4 15.2 13.6 12 12 Z" transform="rotate(54 12 12)" />
+          <path d="M12 12 C15.2 10.4 18.8 10.6 20.2 12 C18.8 13.4 15.2 13.6 12 12 Z" transform="rotate(126 12 12)" />
+          <path d="M12 12 C15.2 10.4 18.8 10.6 20.2 12 C18.8 13.4 15.2 13.6 12 12 Z" transform="rotate(198 12 12)" />
+        </svg>
+        <span>Xarth<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="主导航" data-en-label="Main navigation">
+        <a class="nav-link" href="/#projects" data-en="Projects">项目</a>
+        <a class="nav-link" href="/#blog" data-en="Blog">博客</a>
+        <button class="language-switch" id="language-switch" type="button" hidden>EN</button>
+      </nav>
+    </div>
   </header>
   <main id="main" class="wrap"><slot /></main>
-  <footer class="footer wrap"><span>© {new Date().getUTCFullYear()} Xarth.</span><a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external" data-en="Source ↗">源码 ↗</a></footer>
+  <footer class="footer wrap">
+    <span class="footer-left">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--sakura-line)" aria-hidden="true">
+        <path d="M12 3 C15.2 6.8 16.4 11.4 12 20 C7.6 11.4 8.8 6.8 12 3 Z" />
+      </svg>
+      <span>© {new Date().getUTCFullYear()} Xarth.</span>
+    </span>
+    <a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external" data-en="Source ↗">源码 ↗</a>
+  </footer>
   <script>
     const root = document.documentElement;
-    const toggle = document.querySelector<HTMLButtonElement>('#language-switch')!;
+    const toggle = document.querySelector<HTMLButtonElement>('#language-switch');
     const textNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-en]'), node => ({
       node, zh: node.textContent || '', en: node.dataset.en || ''
     }));
@@ -52,22 +71,20 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
     const setLanguage = (locale: 'zh' | 'en', remember = false) => {
       root.dataset.locale = locale;
       root.lang = root.dataset.article === 'true' || locale === 'zh' ? 'zh-CN' : 'en';
-      textNodes.forEach(({node, zh, en}) => node.textContent = locale === 'zh' ? zh : en);
-      labels.forEach(({node, zh, en}) => node.setAttribute('aria-label', locale === 'zh' ? zh : en));
-      const stats = document.querySelector<HTMLImageElement>('[data-profile-stats]');
-      if (stats) {
-        const url = '/profile/stats.svg?lang=' + locale;
-        if (stats.getAttribute('src') !== url) stats.setAttribute('src', url);
-        stats.alt = locale === 'zh' ? 'GitHub 个人统计' : 'GitHub profile statistics';
+      textNodes.forEach(({ node, zh, en }) => { node.textContent = locale === 'zh' ? zh : en; });
+      labels.forEach(({ node, zh, en }) => { node.setAttribute('aria-label', locale === 'zh' ? zh : en); });
+      if (toggle) {
+        toggle.textContent = locale === 'zh' ? 'EN' : '中文';
+        toggle.lang = locale === 'zh' ? 'en' : 'zh-CN';
+        toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换为中文');
       }
-      toggle.textContent = locale === 'zh' ? 'EN' : '中文';
-      toggle.lang = locale === 'zh' ? 'en' : 'zh-CN';
-      toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换为中文');
       if (remember) { try { localStorage.setItem('xarth-language', locale); } catch {} }
     };
     setLanguage(root.dataset.locale === 'en' ? 'en' : 'zh');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => setLanguage(root.dataset.locale === 'zh' ? 'en' : 'zh', true));
+    if (toggle) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => setLanguage(root.dataset.locale === 'zh' ? 'en' : 'zh', true));
+    }
   </script>
 </body>
 </html>
