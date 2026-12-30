@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { projects } from '../../data/projects';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({data}) => !data.draft);
+  return posts.map(post => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const date = post.data.published.toISOString().slice(0,10);
+const related = projects.filter(p => post.data.projects.includes(p.id));
+---
+<Base title={`${post.data.title} | Xarth`} description={post.data.description}>
+  <article class="article-shell">
+    <a class="back" href="/#blog">← Back to notes</a>
+    <div class="article-header">
+      <div class="section-kicker">FIELD NOTES / <time datetime={date}>{date}</time></div>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+      <div class="post-tags">{related.map(p => <a href={`/?project=${p.id}#blog`}>{p.name} ↗</a>)}{post.data.tags.map(t => <span>#{t}</span>)}</div>
+    </div>
+    <div class="article-grid">
+      <div class="prose"><Content /></div>
+      {headings.filter(h=> h.depth <= 3).length > 0 && <aside class="toc"><span>ON THIS PAGE</span><nav aria-label="文章目录">{headings.filter(h=>h.depth<=3).map(h => <a class:list={[h.depth===3 && 'nested']} href={`#${h.slug}`}>{h.text}</a>)}</nav></aside>}
+    </div>
+  </article>
+</Base>
+<script>
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'copy-code'; button.textContent = 'Copy'; button.setAttribute('aria-label','复制代码');
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code')?.textContent || ''); button.textContent = 'Copied'; setTimeout(()=>button.textContent='Copy',1600); }
+      catch { button.textContent = 'Select text'; }
+    });
+    pre.append(button);
+  });
+</script>

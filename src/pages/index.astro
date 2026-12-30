@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({data}) => !data.draft))
+  .sort((a,b) => b.data.published.getTime() - a.data.published.getTime());
+const knownProjects = new Set(projects.map(p => p.id as string));
+for (const post of posts) for (const id of post.data.projects) {
+  if (!knownProjects.has(id)) throw new Error(`Unknown project "${id}" in ${post.id}`);
+}
+const date = (v: Date) => v.toISOString().slice(0,10);
+---
+<Base title="Xarth — Agent & Backend Engineering">
+  <section class="hero">
+    <div class="hero-eyebrow"><span class="dot"></span> INDEPENDENT DEVELOPER</div>
+    <div class="hero-content">
+      <div>
+        <h1>Hey, I'm <em>Xarth.</em></h1>
+        <p class="hero-role">Agent infrastructure &amp; backend engineering.</p>
+        <p class="hero-copy">专注 Agent 系统、后端工程与 Linux 工具。热衷把想法做成真正可以运行、持续维护的产品。</p>
+        <div class="hero-links"><a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="secondary" href="https://github.com/Xarth-Mai">GitHub ↗</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>01 / BUILD</span><div class="hero-glyph">X<span>.</span></div><span>ENGINEERING / OPEN SOURCE</span></div>
+    </div>
+    <div class="hero-bottom"><span>Rust · Go · TypeScript · Linux</span><span>Less, but better.</span></div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-head"><div><div class="section-kicker">01 / SELECTED WORK</div><h2>Projects <span>项目</span></h2></div><a href="https://github.com/Xarth-Mai?tab=repositories" class="text-link">All on GitHub ↗</a></div>
+    <div class="projects-grid">
+      {projects.map(project => {
+        const count = posts.filter(p => p.data.projects.includes(project.id)).length;
+        return (
+          <article class:list={['project-card', project.accent]}>
+            <div class="project-top"><span class="project-symbol" aria-hidden="true">{project.name.slice(0,1)}</span><span class="status-badge">{project.kind === 'commercial' ? 'COMMERCIAL · PRIVATE' : 'OPEN SOURCE'}</span></div>
+            <h3>{'href' in project ? <a href={project.href}>{project.name} <span class="external" aria-hidden="true">↗</span></a> : project.name}</h3>
+            <p>{project.description}</p>
+            <div class="project-foot"><div class="stack">{project.tags.map(tag => <span>{tag}</span>)}</div>
+              <a class="related" href={`/?project=${project.id}#blog`} data-project-link={project.id} aria-label={`查看 ${project.name} 的文章`}>{count} {count===1?'note':'notes'} →</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="blog" class="section blog-section">
+    <div class="section-head"><div><div class="section-kicker">02 / FIELD NOTES</div><h2>Blog <span>笔记</span></h2></div><span class="muted" id="post-count">{posts.length} {posts.length===1?'article':'articles'}</span></div>
+    <div class="filter-bar" role="group" aria-label="按项目筛选文章">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {projects.map(p => <button type="button" data-filter={p.id} aria-pressed="false">{p.name.split(' · ')[0]}</button>)}
+    </div>
+    <div class="post-list">
+      {posts.map(post => (
+        <article class="post-row" data-post data-projects={post.data.projects.join(' ')}>
+          <time datetime={date(post.data.published)}>{date(post.data.published)}</time>
+          <div class="post-main"><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><div class="post-tags">{post.data.tags.map(t => <span>#{t}</span>)}</div></div>
+          <a class="post-arrow" href={`/blog/${post.id}/`} aria-label={`阅读 ${post.data.title}`}>↗</a>
+        </article>
+      ))}
+    </div>
+    <p id="no-posts" class="empty" hidden>这个项目还没有公开笔记。<br />更多记录正在路上。</p>
+    <noscript><p class="muted">启用 JavaScript 可按项目筛选文章；全部文章仍可阅读。</p></noscript>
+  </section>
+</Base>
+<script>
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const posts = [...document.querySelectorAll<HTMLElement>('[data-post]')];
+  const empty = document.querySelector<HTMLElement>('#no-posts')!;
+  const count = document.querySelector<HTMLElement>('#post-count')!;
+  const setFilter = (requested: string, sync: boolean) => {
+    const id = filters.some(b => b.dataset.filter === requested) ? requested : 'all';
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    let n = 0;
+    posts.forEach(p => { const show = id === 'all' || (p.dataset.projects || '').split(' ').includes(id); p.hidden = !show; n += Number(show); });
+    empty.hidden = n !== 0;
+    count.textContent = `${n} ${n === 1 ? 'article' : 'articles'}`;
+    if(sync) {
+      const url = new URL(location.href);
+      if(id === 'all') url.searchParams.delete('project'); else url.searchParams.set('project', id);
+      url.hash = 'blog'; history.pushState({}, '', url);
+    }
+  };
+  filters.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter!, true)));
+  document.querySelectorAll<HTMLAnchorElement>('[data-project-link]').forEach(a => a.addEventListener('click', e => {
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); setFilter(a.dataset.projectLink!, true); document.querySelector('#blog')?.scrollIntoView({behavior:'smooth'});
+  }));
+  addEventListener('popstate', () => setFilter(new URL(location.href).searchParams.get('project') || 'all', false));
+  setFilter(new URL(location.href).searchParams.get('project') || 'all', false);
+</script>

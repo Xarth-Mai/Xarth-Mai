@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+const { title, description = 'Xarth — Agent infrastructure, backend engineering, and open-source tools.' } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111318" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={isHome ? 'website' : 'article'} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="header wrap">
+    <a class="brand" href="/" aria-label="Xarth 首页"><span class="brand-mark" aria-hidden="true">x</span><span>Xarth<span class="muted">.</span></span></a>
+    <nav aria-label="主导航">
+      <a href="/#projects">Projects</a>
+      <a href="/#blog">Blog</a>
+      <a class="nav-gh" href="https://github.com/Xarth-Mai" rel="external">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap"><slot /></main>
+  <footer class="footer wrap"><span>© {new Date().getUTCFullYear()} Xarth.</span><span>Built with Astro · Hosted on Cloudflare</span><a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external">Source ↗</a></footer>
+</body>
+</html>
