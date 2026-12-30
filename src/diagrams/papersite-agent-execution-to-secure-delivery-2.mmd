@@ -1,0 +1,7 @@
+flowchart TD
+    A["上传文件 · 冻结输入"] --> B["摘要与批次核验"]
+    B --> C["独立 Scanner"]
+    C --> D["libmagic / ClamAV / 受限解压"]
+    D --> E["只读 Approved 文件 + Manifest"]
+    E --> F["调用方再次验证并物化"]
+    F --> G["Agent 工作区"]

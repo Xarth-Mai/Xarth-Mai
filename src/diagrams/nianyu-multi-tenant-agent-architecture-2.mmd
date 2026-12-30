@@ -1,0 +1,6 @@
+flowchart TD
+    Channel["微信 / QQ 入站"] --> Inbox["持久化入站与去重"]
+    Inbox --> Admit["当前身份、绑定与托管资格"]
+    Admit --> Agent["目标 Agent"]
+    Agent --> Delivery["投递结果与证据"]
+    Delivery --> Channel

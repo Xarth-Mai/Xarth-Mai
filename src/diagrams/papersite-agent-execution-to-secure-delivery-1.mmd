@@ -1,0 +1,9 @@
+flowchart TD
+    UI["React 前端"] --> Web["Web Runtime"]
+    Web --> DB["SQLite · 持久任务状态"]
+    BG["Background Runtime"] --> DB
+    BG --> Gate["独立附件扫描边界"]
+    BG --> Engine["OpenCode · PaperAgent"]
+    Engine --> Artifact["任务结果"]
+    Artifact --> Check["验证与成果发布"]
+    Check --> Web

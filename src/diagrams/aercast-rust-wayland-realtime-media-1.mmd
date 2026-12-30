@@ -1,0 +1,6 @@
+flowchart TD
+    Portal["XDG Desktop Portal"] --> PipeWire["PipeWire · 屏幕与音频"]
+    PipeWire --> GST["GStreamer · H.264 / AAC / fMP4"]
+    GST --> HTTP["Axum / Tokio HTTP Streaming"]
+    HTTP --> A["Browser MSE Viewer A"]
+    HTTP --> B["Browser MSE Viewer B"]

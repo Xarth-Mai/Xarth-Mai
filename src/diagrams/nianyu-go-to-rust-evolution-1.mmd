@@ -1,0 +1,5 @@
+flowchart TD
+    Old["早期 Go 业务后端"] --> Migrate["保留用户数据与 Agent Runtime"]
+    Migrate --> New["Rust 控制平面"]
+    New --> Business["业务状态 / 账本 / 调度"]
+    New --> Runtime["Hermes Agent Runtime"]

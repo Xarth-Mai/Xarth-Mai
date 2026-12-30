@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant G as Gateway
+    participant M as Model Provider
+    participant J as Durable Receipt
+    participant D as SQLite
+    G->>D: 原子预留
+    G->>M: 请求 SSE
+    M-->>G: 数据及可信 Usage
+    G->>J: 耐久保存证据
+    G->>D: 幂等结算事务
+    alt 事务成功
+        D-->>G: 已结算
+        G->>J: 确认与清理
+    else 数据库异常
+        J->>D: 按原请求身份重放
+    end
