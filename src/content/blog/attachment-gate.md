@@ -2,8 +2,9 @@
 title: "Attachment Gate：不可信附件的入口验证"
 description: "从上传清单、文件识别到只读验证结果的一条轻量文件处理链路。"
 published: 2026-12-30
-projects: ["attachment-gate"]
-tags: ["Go", "Security", "Linux"]
+tags:
+  - project: https://github.com/Xarth-Mai/Attachment-Gate
+  - Go
 ---
 
 附件进入下游文件解析器之前，先经过独立的文件级验证流程，是减少意外输入风险的一种办法。

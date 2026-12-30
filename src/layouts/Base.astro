@@ -2,9 +2,10 @@
 import '../styles/global.css';
 const { title, description = 'Xarth — Agent infrastructure, backend engineering, and open-source tools.' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
+const isArticle = Astro.url.pathname.startsWith('/blog/');
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-article={isArticle ? "true" : "false"}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -16,18 +17,51 @@ const isHome = Astro.url.pathname === '/';
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>{title}</title>
+  <script is:inline>
+    (() => {
+      let language;
+      try { language = localStorage.getItem('xarth-language'); } catch {}
+      if (language !== 'zh' && language !== 'en') {
+        language = /^zh(?:-|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'zh' : 'en';
+      }
+      document.documentElement.dataset.locale = language;
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到内容</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">跳到内容</a>
   <header class="header wrap">
-    <a class="brand" href="/" aria-label="Xarth 首页"><span class="brand-mark" aria-hidden="true">x</span><span>Xarth<span class="muted">.</span></span></a>
-    <nav aria-label="主导航">
-      <a href="/#projects">Projects</a>
-      <a href="/#blog">Blog</a>
-      <a class="nav-gh" href="https://github.com/Xarth-Mai" rel="external">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="/" aria-label="Xarth 首页" data-en-label="Xarth home"><span class="brand-mark" aria-hidden="true">x</span><span>Xarth<span class="muted">.</span></span></a>
+    <nav aria-label="主导航" data-en-label="Main navigation">
+      <a href="/#projects" data-en="Projects">项目</a>
+      <a href="/#blog" data-en="Blog">博客</a>
+      <button class="language-switch" id="language-switch" type="button" hidden>EN</button>
     </nav>
   </header>
   <main id="main" class="wrap"><slot /></main>
-  <footer class="footer wrap"><span>© {new Date().getUTCFullYear()} Xarth.</span><span>Built with Astro · Hosted on Cloudflare</span><a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external">Source ↗</a></footer>
+  <footer class="footer wrap"><span>© {new Date().getUTCFullYear()} Xarth.</span><a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external" data-en="Source ↗">源码 ↗</a></footer>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector<HTMLButtonElement>('#language-switch')!;
+    const textNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-en]'), node => ({
+      node, zh: node.textContent || '', en: node.dataset.en || ''
+    }));
+    const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-en-label]'), node => ({
+      node, zh: node.getAttribute('aria-label') || '', en: node.dataset.enLabel || ''
+    }));
+    const setLanguage = (locale: 'zh' | 'en', remember = false) => {
+      root.dataset.locale = locale;
+      root.lang = root.dataset.article === 'true' || locale === 'zh' ? 'zh-CN' : 'en';
+      textNodes.forEach(({node, zh, en}) => node.textContent = locale === 'zh' ? zh : en);
+      labels.forEach(({node, zh, en}) => node.setAttribute('aria-label', locale === 'zh' ? zh : en));
+      toggle.textContent = locale === 'zh' ? 'EN' : '中文';
+      toggle.lang = locale === 'zh' ? 'en' : 'zh-CN';
+      toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换为中文');
+      if (remember) { try { localStorage.setItem('xarth-language', locale); } catch {} }
+    };
+    setLanguage(root.dataset.locale === 'en' ? 'en' : 'zh');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setLanguage(root.dataset.locale === 'zh' ? 'en' : 'zh', true));
+  </script>
 </body>
 </html>

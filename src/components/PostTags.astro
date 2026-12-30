@@ -1,0 +1,16 @@
+---
+import { findProject } from '../data/projects';
+type Tag = string | { label: string; href: string } | { project: string };
+interface Props { tags: Tag[] }
+const { tags } = Astro.props;
+const resolved = tags.map(tag => {
+  if (typeof tag === 'string') return { label: tag };
+  if ('project' in tag) {
+    const project = findProject(tag.project);
+    if (!project) throw new Error(`Unknown project URL: ${tag.project}`);
+    return { label: project.name, href: project.href };
+  }
+  return tag;
+});
+---
+{resolved.length > 0 && <div class="post-tags">{resolved.map(tag => 'href' in tag ? <a href={tag.href}>{tag.label} ↗</a> : <span>{tag.label}</span>)}</div>}
