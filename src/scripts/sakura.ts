@@ -56,13 +56,51 @@ function initSakura(): void {
   let lastScrollY = window.scrollY;
   let pendingScrollDelta = 0;
 
+  const DESKTOP_COUNT = 10;
+  const MOBILE_COUNT = 6;
+  const targetCount = () => width < 768 ? MOBILE_COUNT : DESKTOP_COUNT;
   const petals: Petal[] = [];
 
+  // Randomized strata keep each round of incoming petals spread across the
+  // viewport, while preserving the subtle 65% edge preference.
+  const spawnSlots = Array<number>(DESKTOP_COUNT).fill(0);
+  let slotCount = 0;
+  let slotCursor = 0;
+  let lastSlot = -1;
+  let nextSpawnAt = 0;
+
   const sampleSpawnX = () => {
-    const r = Math.random();
-    if (r < 0.325) return rand(0.02, 0.28) * width;
-    if (r < 0.65) return rand(0.72, 0.98) * width;
-    return rand(0.28, 0.72) * width;
+    const count = targetCount();
+    if (slotCount !== count || slotCursor >= count) {
+      slotCount = count;
+      slotCursor = 0;
+      for (let i = 0; i < count; i++) spawnSlots[i] = i;
+      for (let i = count - 1; i > 0; i--) {
+        const j = Math.floor(rand(0, i + 1));
+        const temp = spawnSlots[i];
+        spawnSlots[i] = spawnSlots[j];
+        spawnSlots[j] = temp;
+      }
+      if (spawnSlots[0] === lastSlot) {
+        const j = Math.floor(rand(1, count));
+        const temp = spawnSlots[0];
+        spawnSlots[0] = spawnSlots[j];
+        spawnSlots[j] = temp;
+      }
+    }
+    lastSlot = spawnSlots[slotCursor++];
+    const r = (lastSlot + rand(0.12, 0.88)) / count;
+    if (r < 0.325) return (0.02 + 0.26 * r / 0.325) * width;
+    if (r < 0.675) return (0.28 + 0.44 * (r - 0.325) / 0.35) * width;
+    return (0.72 + 0.26 * (r - 0.675) / 0.325) * width;
+  };
+
+  // One jittered emission timeline, shared by initial entry and recycling.
+  // Multiple petals leaving on the same frame no longer respawn together.
+  const spawnDelay = (minimumDelay: number) => {
+    const at = Math.max(elapsed + minimumDelay, nextSpawnAt);
+    nextSpawnAt = at + rand(0.55, 1.15);
+    return at - elapsed;
   };
 
   const resetPetal = (p: Petal, delay = 0) => {
@@ -81,11 +119,9 @@ function initSakura(): void {
     p.vpitch = rand(0.9, 1.8) * (Math.random() < 0.5 ? 1 : -1);
     p.vroll = rand(-0.9, 0.9);
     p.alpha = rand(0.55, 0.82) * Math.min(1, z + 0.12);
-    p.delay = delay;
+    p.delay = spawnDelay(delay);
     p.aspect = rand(0.9, 1.12);
   };
-
-  const targetCount = () => width < 768 ? 5 : 8;
 
   const resize = () => {
     const previousWidth = width;
@@ -98,19 +134,25 @@ function initSakura(): void {
 
     // Allocate the small pool once, then reuse its objects across frames and resizes.
     if (petals.length === 0) {
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < DESKTOP_COUNT; i++) {
         const p: Petal = {
           x: 0, y: 0, z: 1, vx: 0, vy: 0, baseVy: 30, size: 1,
           yaw: 0, pitch: 0, roll: 0, vyaw: 0, vpitch: 1, vroll: 0,
           alpha: 0.7, delay: 0, aspect: 1,
         };
-        resetPetal(p, i * rand(0.9, 1.7));
+        if (i < targetCount()) resetPetal(p, 0.05);
         petals.push(p);
       }
     } else {
       const next = targetCount();
+      if (next < activeCount) {
+        nextSpawnAt = elapsed;
+        for (let i = 0; i < next; i++) {
+          if (petals[i].delay > 0) nextSpawnAt = Math.max(nextSpawnAt, elapsed + petals[i].delay + rand(0.55, 1.15));
+        }
+      }
       for (let i = 0; i < next; i++) {
-        if (i >= activeCount) resetPetal(petals[i], rand(0.4, 2));
+        if (i >= activeCount) resetPetal(petals[i], rand(0.25, 0.65));
         else if (previousWidth > 0) petals[i].x *= width / previousWidth;
       }
     }
@@ -167,7 +209,7 @@ function initSakura(): void {
       p.roll += p.vroll * dt;
 
       if (p.y > height + 36 || p.x < -72 || p.x > width + 72) {
-        resetPetal(p, rand(0.4, 1.8));
+        resetPetal(p, rand(0.3, 0.8));
         continue;
       }
 

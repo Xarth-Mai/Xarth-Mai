@@ -967,9 +967,10 @@ a.text-link:hover {
   .project-card p { font-size: 12px; }
 }
 
-/* Wide landscape: give the primary projects a gentle 10:9:8:8 hierarchy. */
+/* Wide landscape: geometric progression q³:q²:q:1, q = φ^(1/4).
+   Explicit fractional tracks preserve the ratio across CSS implementations. */
 @media (min-width: 640px) and (orientation: landscape) {
-  .projects-grid { grid-template-columns: minmax(0, 10fr) minmax(0, 9fr) minmax(0, 8fr) minmax(0, 8fr); gap: clamp(8px, 1.2vw, 16px); }
+  .projects-grid { grid-template-columns: minmax(0, 1.4346327151fr) minmax(0, 1.2720196495fr) minmax(0, 1.1278384856fr) minmax(0, 1fr); gap: clamp(8px, 1.2vw, 16px); }
   .project-card { padding: clamp(12px, 1.5vw, 18px); }
   .project-top { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; }
   .project-card h3 { position: relative; width: 100%; padding-right: 15px; font-size: clamp(14px, 1.35vw, 16px); }
