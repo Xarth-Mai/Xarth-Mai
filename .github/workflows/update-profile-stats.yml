@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-profile-stats.yml"]
 
 permissions: {}
 
@@ -27,13 +30,20 @@ jobs:
           echo "Scheduled run: waiting ${delay}s"
           sleep "$delay"
 
+      - name: Require configured private stats token
+        shell: bash
+        env:
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: |
+          test -n "$PROFILE_STATS_TOKEN" || { echo "PROFILE_STATS_TOKEN is not configured"; exit 1; }
+
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true&theme=material-palenight
           path: generated/stats.svg
-          token: ${{ github.token }}
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
           # Empty string skips runtime npm install and uses the action's lockfile-pinned core.
           core_version: ""
           fail_on_error: "true"
@@ -44,7 +54,7 @@ jobs:
           card: top-langs
           options: username=${{ github.repository_owner }}&theme=material-palenight
           path: generated/top-langs.svg
-          token: ${{ github.token }}
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
           core_version: ""
           fail_on_error: "true"
 
