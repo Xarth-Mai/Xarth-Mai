@@ -4,7 +4,9 @@ import PostTags from '../components/PostTags.astro';
 import { featuredProjects } from '../data/projects';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', ({data}) => !data.draft))
-  .sort((a,b) => b.data.published.getTime() - a.data.published.getTime());
+  .sort((a,b) => b.data.published.getTime() - a.data.published.getTime()
+    || (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity)
+    || a.id.localeCompare(b.id));
 const date = (v: Date) => v.toISOString().slice(0,10);
 ---
 <Base title="Xarth — Agent & Backend Engineering">

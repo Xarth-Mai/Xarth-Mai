@@ -8,6 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     published: z.coerce.date(),
+    seriesOrder: z.number().int().positive().optional(),
     tags: z.array(z.union([
       z.string().min(1),
       z.object({ project: webLink }),
