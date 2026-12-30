@@ -1,9 +1,9 @@
 flowchart TD
-    UI["React 前端"] --> Web["Web Runtime"]
-    Web --> DB["SQLite · 持久任务状态"]
-    BG["Background Runtime"] --> DB
-    BG --> Gate["独立附件扫描边界"]
-    BG --> Engine["OpenCode · PaperAgent"]
-    Engine --> Artifact["任务结果"]
-    Artifact --> Check["验证与成果发布"]
-    Check --> Web
+    UI["React 19 前端"] --> Web["Web Runtime · HTTP / SSE"]
+    Web --> Domain["Domain · SQLite / 持久任务"]
+    BG["Background · Claim / 恢复"] --> Domain
+    BG --> Gate["独立 Attachment Gate"]
+    BG --> Agent["PaperAgent · OpenCode SDK"]
+    Agent --> WS["任务 Workspace"]
+    WS --> Delivery["校验 · 封存 · 交付"]
+    Delivery --> Web

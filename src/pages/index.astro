@@ -4,7 +4,7 @@ import PostTags from '../components/PostTags.astro';
 import { featuredProjects } from '../data/projects';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', ({data}) => !data.draft))
-  .sort((a,b) => b.data.published.getTime() - a.data.published.getTime()
+  .sort((a,b) => (b.data.developed ?? b.data.published).getTime() - (a.data.developed ?? a.data.published).getTime()
     || (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity)
     || a.id.localeCompare(b.id));
 const date = (v: Date) => v.toISOString().slice(0,10);
@@ -46,7 +46,7 @@ const date = (v: Date) => v.toISOString().slice(0,10);
     <div class="post-list">
       {posts.map(post => (
         <article class="post-row">
-          <time datetime={date(post.data.published)}>{date(post.data.published)}</time>
+          <time datetime={date(post.data.developed ?? post.data.published)} title={post.data.developed ? "开发里程碑" : "发布日期"}>{date(post.data.developed ?? post.data.published)}</time>
           <div class="post-main" lang="zh-CN"><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><PostTags tags={post.data.tags} /></div>
           <a class="post-arrow" href={`/blog/${post.id}/`} aria-label={`阅读 ${post.data.title}`}>↗</a>
         </article>

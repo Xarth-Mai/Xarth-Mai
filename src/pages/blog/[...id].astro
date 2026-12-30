@@ -8,13 +8,13 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const date = post.data.published.toISOString().slice(0,10);
+const date = (post.data.developed ?? post.data.published).toISOString().slice(0,10);
 ---
 <Base title={`${post.data.title} | Xarth`} description={post.data.description}>
   <article class="article-shell" lang="zh-CN">
     <a class="back" href="/#blog">← 返回博客</a>
     <div class="article-header">
-      <div class="section-kicker"><time datetime={date}>{date}</time></div>
+      <div class="section-kicker">{post.data.developed && <span>开发里程碑 · </span>}<time datetime={date}>{date}</time></div>
       <h1>{post.data.title}</h1>
       <p>{post.data.description}</p>
       <PostTags tags={post.data.tags} />

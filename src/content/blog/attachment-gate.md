@@ -2,6 +2,7 @@
 title: "Attachment Gate：不可信附件的入口验证"
 description: "从上传清单、文件识别到只读验证结果的一条轻量文件处理链路。"
 published: 2026-12-30
+developed: 2026-08-01
 tags:
   - project: https://github.com/Xarth-Mai/Attachment-Gate
   - Go

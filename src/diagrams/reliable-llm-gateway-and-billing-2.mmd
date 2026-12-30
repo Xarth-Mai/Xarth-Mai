@@ -1,16 +1,18 @@
 sequenceDiagram
-    participant G as Gateway
-    participant M as Model Provider
-    participant J as Durable Receipt
-    participant D as SQLite
-    G->>D: 原子预留
-    G->>M: 请求 SSE
-    M-->>G: 数据及可信 Usage
-    G->>J: 耐久保存证据
-    G->>D: 幂等结算事务
-    alt 事务成功
-        D-->>G: 已结算
-        G->>J: 确认与清理
-    else 数据库异常
-        J->>D: 按原请求身份重放
+    participant G as "LLM Gateway"
+    participant U as "LLM Provider"
+    participant R as "Durable Receipt"
+    participant DB as "SQLite Ledger"
+
+    G->>DB: 原子预留余额 (绑定 request_id + generation)
+    G->>U: 发起 SSE 流式请求
+    U-->>G: 流式分片 + 最终 Usage
+    G->>R: 持久化结算凭证 (写前证据)
+    G->>DB: 幂等结算事务 (按真实 Usage 扣费 + 释放预留)
+    alt 结算成功
+        DB-->>G: Committed
+        G->>R: 标记凭证已归档
+    else 数据库异常或进程重启
+        Note over G,DB: 启动恢复扫描未归档凭证
+        R->>DB: 按 request_id 幂等重放结算
     end

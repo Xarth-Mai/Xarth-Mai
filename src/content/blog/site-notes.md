@@ -1,7 +1,8 @@
 ---
-title: "关于这个网站"
+title: "Lzzz-Home：个人主页与技术博客"
 description: "一个轻量的作品集与技术笔记空间。"
 published: 2026-12-30
+developed: 2026-12-30
 tags: ["Astro", "Cloudflare"]
 ---
 

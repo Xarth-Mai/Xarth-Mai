@@ -3,7 +3,7 @@
 Personal portfolio and Markdown blog hosted as static assets on Cloudflare.
 
 - `src/data/projects.ts`: curated project cards, with public URL as the only project identity
-- `src/content/blog/*.md`: posts; frontmatter fields `title`, `description`, `published`, `tags`, optional `draft`
+- `src/content/blog/*.md`: posts; frontmatter fields `title`, `description`, `published`, optional `developed` (development milestone), `tags`, optional `draft`
 - `src/diagrams/*.mmd`: Mermaid diagram source; rendered SVGs in `public/diagrams/` (no browser-side diagram runtime).
 - `src/pages/index.astro` and `src/pages/blog/[...id].astro`: the two primary views
 - `wrangler.jsonc`: Cloudflare Workers static assets; an edge-only public chart proxy; no application server or database

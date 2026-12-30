@@ -1,8 +1,10 @@
 flowchart TD
-    Mini["微信小程序 / Web 管理端"] --> Control["Rust Control Plane"]
-    Control --> DB["SQLite · 账本与持久任务"]
-    Control --> Runtime["Hermes Agent Runtime"]
-    Runtime --> Profiles["独立 Agent Profile / Sandbox"]
-    WX["微信 iLink / QQ Bot"] <--> Runtime
-    Runtime --> Gateway["LLM Gateway"]
-    Gateway --> LLM["模型供应商"]
+    UI["微信小程序 / Vue 3 管理端"] --> Rust["Rust Control Plane"]
+    Rust --> DB["SQLite · 账本 / 调度 / 托管"]
+    Rust --> Control["生命周期控制"]
+    Control --> Hermes["Hermes Agent Runtime"]
+    Channels["微信 iLink / QQ Bot"] <--> Hermes
+    Hermes --> Profiles["独立 Profile 与受限 Sandbox"]
+    Hermes --> Gateway["LLM Gateway"]
+    Gateway --> Providers["平台模型"]
+    Hermes --> BYOK["独立 BYOK 路径"]
