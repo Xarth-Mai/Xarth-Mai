@@ -14,7 +14,6 @@
   --sakura-wash: #fbf1f5;
   --sakura-line: #eab8cc;
   --sakura-ink: #af4671;
-  --accent: var(--sakura-ink);
 
   --max: 960px;
   --radius: 6px;
@@ -85,10 +84,6 @@ img {
 .wrap {
   width: min(var(--max), calc(100% - 48px));
   margin: 0 auto;
-}
-
-.muted {
-  color: var(--muted);
 }
 
 .skip-link {
@@ -329,7 +324,7 @@ a.text-link:hover {
   color: var(--sakura-ink);
 }
 
-/* Projects 2x2 Grid */
+/* Projects */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -839,7 +834,6 @@ a.text-link:hover {
   }
 
   .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -899,6 +893,16 @@ a.text-link:hover {
   .project-card { padding: 11px; }
   .project-card h3 { font-size: 14px; }
   .project-card p { font-size: 12px; }
+}
+
+/* Wide landscape: prioritize the two commercial projects (3:3:2:2). */
+@media (min-width: 640px) and (orientation: landscape) {
+  .projects-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr); gap: clamp(8px, 1.2vw, 16px); }
+  .project-card { padding: clamp(12px, 1.5vw, 18px); }
+  .project-top { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; }
+  .project-card h3 { position: relative; width: 100%; padding-right: 15px; font-size: clamp(14px, 1.35vw, 16px); }
+  .project-card .external { position: absolute; right: 0; top: 0; }
+  .project-card p { overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {

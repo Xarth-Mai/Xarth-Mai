@@ -7,11 +7,14 @@ Visual direction: [Editorial Light × Sakura](DESIGN.md).
 - `src/data/projects.ts`: curated project cards, with public URL as the only project identity
 - `src/content/blog/*.md`: posts; frontmatter fields `title`, `description`, `published`, optional `developed` (development milestone), `tags`, optional `draft`
 - `src/diagrams/*.mmd`: Mermaid diagram source; rendered SVGs in `public/diagrams/` (no browser-side diagram runtime).
-- `src/pages/index.astro` and `src/pages/blog/[...id].astro`: the two primary views
-- `wrangler.jsonc`: Cloudflare Workers static assets; an edge-only public chart proxy; no application server or database
+- `src/pages/index.astro` and `src/pages/blog/[...id].astro`: homepage and article views
+- `src/components/`: project tags and static sakura artwork
+- `src/styles/global.css`: shared theme tokens, typography, responsive layout
+- `wrangler.jsonc`: Cloudflare Workers static assets; no application server or database
 
 ```sh
 npm ci
+npm run check
 npm run build
 npm run preview
 ```
@@ -30,4 +33,4 @@ Use a string for a plain tag, a label/href object for a custom link, or a projec
 
 Cloudflare Workers Builds: production branch `website`, build command `npm run build`, deploy command `npx wrangler deploy`. Preview the output before attaching a custom domain.
 
-The default `main` branch contains the GitHub profile README and statistics workflow; `profile-assets` contains generated SVG charts. The website serves them through two fixed same-origin Cloudflare routes using cached public assets, with static fallback snapshots. This branch contains the website source and articles.
+The default `main` branch contains the GitHub profile README and statistics workflow; `profile-assets` contains generated SVG charts. Those two branches serve the GitHub profile independently. The `website` branch contains only the Astro site source, articles and static assets.
