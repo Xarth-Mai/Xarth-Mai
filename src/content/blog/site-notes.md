@@ -1,6 +1,6 @@
 ---
 title: "Lzzz-Home：个人主页与技术博客"
-description: "用 Astro、Markdown、GitHub Actions 和 Cloudflare 实现可持续维护的轻量个人作品集。"
+description: "用 Astro、Markdown、GitHub Actions 和 Cloudflare 实现可持续维护的轻量个人作品集"
 published: 2026-12-30
 developed: 2026-12-30
 tags: ["Astro", "TypeScript", "Cloudflare", "GitHub Actions"]

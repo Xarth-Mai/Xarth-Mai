@@ -1,9 +1,9 @@
 export const projects = [
-  { href: 'https://lzzz.ink/blog/nianyu-multi-tenant-agent-architecture/', name: 'NianYu · 念屿', kind: 'commercial', description: { zh: '多用户 Agent 托管与陪伴服务。', en: 'Managed multi-tenant agents and companion experiences.' }, stack: ['Rust', 'Tokio'] },
-  { href: 'https://lunwen.pro/', name: 'PaperSite · 纸网', kind: 'commercial', description: { zh: '面向文档工作流的商业 AI 应用。', en: 'A commercial AI application for document workflows.' }, stack: ['TypeScript', 'Bun'] },
-  { name: 'Attachment Gate', kind: 'open', description: { zh: '轻量 Go CLI，将不可信上传转化为经策略检验、可审计的附件集合。', en: 'A lightweight Go CLI for policy-checked, auditable attachments.' }, stack: ['Go', 'Linux'], href: 'https://github.com/Xarth-Mai/Attachment-Gate' },
-  { name: 'Aercast', kind: 'open', description: { zh: 'Linux Wayland 屏幕与音频共享，浏览器直接观看。', en: 'Share Wayland screens and audio directly in a browser.' }, stack: ['Rust', 'Wayland'], href: 'https://github.com/Xarth-Mai/Aercast' },
-  { hidden: true, name: 'Nagi · 凪', kind: 'open', description: { zh: '面向 OpenWrt 的轻量、原生网络分流控制面。', en: 'A lightweight, native traffic-routing control plane for OpenWrt.' }, stack: ['OpenWrt', 'Linux'], href: 'https://github.com/Xarth-Mai/Nagi' },
+  { href: 'https://lzzz.ink/blog/nianyu-multi-tenant-agent-architecture/', name: 'NianYu · 念屿', kind: 'commercial', description: { zh: '多用户 Agent 托管与陪伴服务', en: 'Managed multi-tenant agents and companion experiences' }, stack: ['Rust', 'Tokio'] },
+  { href: 'https://lunwen.pro/', name: 'PaperSite · 纸网', kind: 'commercial', description: { zh: '面向文档工作流的商业 AI 应用', en: 'A commercial AI application for document workflows' }, stack: ['TypeScript', 'Bun'] },
+  { name: 'Attachment Gate', kind: 'open', description: { zh: '轻量 Go CLI，将不可信上传转化为经策略检验、可审计的附件集合', en: 'A lightweight Go CLI for policy-checked, auditable attachments' }, stack: ['Go', 'Linux'], href: 'https://github.com/Xarth-Mai/Attachment-Gate' },
+  { name: 'Aercast', kind: 'open', description: { zh: 'Linux Wayland 屏幕与音频共享，浏览器直接观看', en: 'Share Wayland screens and audio directly in a browser' }, stack: ['Rust', 'Wayland'], href: 'https://github.com/Xarth-Mai/Aercast' },
+  { hidden: true, name: 'Nagi · 凪', kind: 'open', description: { zh: '面向 OpenWrt 的轻量、原生网络分流控制面', en: 'A lightweight, native traffic-routing control plane for OpenWrt' }, stack: ['OpenWrt', 'Linux'], href: 'https://github.com/Xarth-Mai/Nagi' },
 ] as const;
 export const featuredProjects = projects.filter(project => !('hidden' in project && project.hidden));
 // A project's public URL is its identity; there is no separate project/tag ID.

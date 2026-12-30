@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 const { title, description = 'Xarth — Agent infrastructure, backend engineering, and open-source tools.' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 const isArticle = Astro.url.pathname.startsWith('/blog/');
@@ -9,7 +10,9 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318" />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -29,6 +32,7 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
   </script>
 </head>
 <body>
+  <canvas id="sakura-layer" class="sakura-layer" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-en="Skip to content">跳到内容</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -45,7 +49,7 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
       <nav aria-label="主导航" data-en-label="Main navigation">
         <a class="nav-link" href="/#projects" data-en="Projects">项目</a>
         <a class="nav-link" href="/#blog" data-en="Blog">博客</a>
-        <button class="language-switch" id="language-switch" type="button" hidden>EN</button>
+        <button class="language-switch" id="language-switch" type="button" hidden><Icon name="translate" /><span class="language-label">EN</span></button>
       </nav>
     </div>
   </header>
@@ -60,8 +64,11 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
     <a href="https://github.com/Xarth-Mai/Xarth-Mai/tree/website" rel="external" data-en="Source ↗">源码 ↗</a>
   </footer>
   <script>
+    import '../scripts/sakura';
+
     const root = document.documentElement;
     const toggle = document.querySelector<HTMLButtonElement>('#language-switch');
+    const toggleLabel = toggle?.querySelector<HTMLElement>('.language-label');
     const textNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-en]'), node => ({
       node, zh: node.textContent || '', en: node.dataset.en || ''
     }));
@@ -74,7 +81,7 @@ const isArticle = Astro.url.pathname.startsWith('/blog/');
       textNodes.forEach(({ node, zh, en }) => { node.textContent = locale === 'zh' ? zh : en; });
       labels.forEach(({ node, zh, en }) => { node.setAttribute('aria-label', locale === 'zh' ? zh : en); });
       if (toggle) {
-        toggle.textContent = locale === 'zh' ? 'EN' : '中文';
+        if (toggleLabel) toggleLabel.textContent = locale === 'zh' ? 'EN' : '中文';
         toggle.lang = locale === 'zh' ? 'en' : 'zh-CN';
         toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换为中文');
       }

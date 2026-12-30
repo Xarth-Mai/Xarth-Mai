@@ -1,6 +1,6 @@
 ---
 title: "Attachment Gate：不可信附件的入口验证"
-description: "通过冻结批次、文件识别、受限解压、病毒扫描和原子发布，为 Agent 建立可审计的文件输入边界。"
+description: "通过冻结批次、文件识别、受限解压、病毒扫描和原子发布，为 Agent 建立可审计的文件输入边界"
 published: 2026-12-30
 developed: 2026-08-01
 tags:

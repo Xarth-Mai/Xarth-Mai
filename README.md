@@ -8,7 +8,8 @@ Visual direction: [Editorial Light × Sakura](DESIGN.md).
 - `src/content/blog/*.md`: posts; frontmatter fields `title`, `description`, `published`, optional `developed` (development milestone), `tags`, optional `draft`
 - `src/diagrams/*.mmd`: Mermaid diagram source; rendered SVGs in `public/diagrams/` (no browser-side diagram runtime).
 - `src/pages/index.astro` and `src/pages/blog/[...id].astro`: homepage and article views
-- `src/components/`: project tags and static sakura artwork
+- `src/components/`: project tags, inline icons and static sakura artwork
+- `src/scripts/sakura.ts`: lightweight, global Canvas 2D petals with motion-aware lifecycle
 - `src/styles/global.css`: shared theme tokens, typography, responsive layout
 - `wrangler.jsonc`: Cloudflare Workers static assets; no application server or database
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import PostTags from '../components/PostTags.astro';
 import SakuraBranch from '../components/SakuraBranch.astro';
 import { featuredProjects } from '../data/projects';
@@ -20,7 +21,7 @@ const date = (v: Date) => v.toISOString().slice(0, 10);
         <h1 lang="en">Hey, I'm Xarth<span class="hero-accent">.</span></h1>
         <div class="hero-links">
           <a class="primary" href="#projects" data-en="Explore projects ↓">查看项目 ↓</a>
-          <a class="secondary" href="https://github.com/Xarth-Mai" rel="external">GitHub ↗</a>
+          <a class="secondary" href="https://github.com/Xarth-Mai" rel="external"><Icon name="github" /><span>GitHub ↗</span></a>
         </div>
       </div>
 
@@ -31,7 +32,7 @@ const date = (v: Date) => v.toISOString().slice(0, 10);
   <section id="projects" class="section">
     <div class="section-head">
       <h2 data-en="Projects">项目</h2>
-      <a href="https://github.com/Xarth-Mai?tab=repositories" class="text-link" rel="external" data-en="GitHub ↗">GitHub ↗</a>
+      <a href="https://github.com/Xarth-Mai?tab=repositories" class="text-link icon-link" rel="external"><Icon name="github" /><span>GitHub ↗</span></a>
     </div>
     <div class="projects-grid">
       {featuredProjects.map(project => (

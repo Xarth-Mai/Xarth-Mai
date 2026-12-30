@@ -1,20 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Xarth">
-  <!-- Warm gallery paper squircle with sakura hairline -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#f7f5f0" stroke="#eab8cc" stroke-width="2" />
+  <style>
+    :root { color-scheme: light dark; --paper: #f7f5f0; --ink: #18181b; --ring: #eab8cc; --bloom: #af4671; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #111318; --ink: #ecedf1; --ring: #80516c; --bloom: #f0a9c8; }
+    }
+  </style>
+  <!-- Warm gallery paper / night sakura squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="var(--paper)" stroke="var(--ring)" stroke-width="2" />
 
   <!-- Editorial high-contrast geometric X monogram -->
-  <path d="M14 21h7.6L41 48h-7.6L14 21Z" fill="#18181b" />
-  <path d="M36.8 21h4.2L18.2 48H14l22.8-27Z" fill="#18181b" />
+  <path d="M14 21h7.6L41 48h-7.6L14 21Z" fill="var(--ink)" />
+  <path d="M36.8 21h4.2L18.2 48H14l22.8-27Z" fill="var(--ink)" />
 
   <!-- Minimalist 5-petal sakura mark in WCAG-AA sakura ink -->
   <g transform="translate(48.5 16)">
-    <g fill="#b84a77">
+    <g fill="var(--bloom)">
       <path d="M0 -1.2 C-1.9 -3.2 -2.2 -6.2 -0.8 -7.4 L0 -6.3 L0.8 -7.4 C2.2 -6.2 1.9 -3.2 0 -1.2 Z" />
       <path d="M0 -1.2 C-1.9 -3.2 -2.2 -6.2 -0.8 -7.4 L0 -6.3 L0.8 -7.4 C2.2 -6.2 1.9 -3.2 0 -1.2 Z" transform="rotate(72)" />
       <path d="M0 -1.2 C-1.9 -3.2 -2.2 -6.2 -0.8 -7.4 L0 -6.3 L0.8 -7.4 C2.2 -6.2 1.9 -3.2 0 -1.2 Z" transform="rotate(144)" />
       <path d="M0 -1.2 C-1.9 -3.2 -2.2 -6.2 -0.8 -7.4 L0 -6.3 L0.8 -7.4 C2.2 -6.2 1.9 -3.2 0 -1.2 Z" transform="rotate(216)" />
       <path d="M0 -1.2 C-1.9 -3.2 -2.2 -6.2 -0.8 -7.4 L0 -6.3 L0.8 -7.4 C2.2 -6.2 1.9 -3.2 0 -1.2 Z" transform="rotate(288)" />
     </g>
-    <circle cx="0" cy="0" r="1.5" fill="#f7f5f0" />
+    <circle cx="0" cy="0" r="1.5" fill="var(--paper)" />
   </g>
 </svg>
