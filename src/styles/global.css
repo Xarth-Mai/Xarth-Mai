@@ -287,7 +287,7 @@ img {
 }
 
 .hero h1 {
-  margin: 0 0 18px;
+  margin: 0;
   font-family: var(--serif);
   font-size: clamp(38px, 5.3vw, 62px);
   font-weight: 700;
@@ -301,15 +301,7 @@ img {
   color: var(--sakura-ink);
 }
 
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.primary,
-.secondary {
+.primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -319,9 +311,6 @@ img {
   font-weight: 500;
   min-height: 42px;
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
-}
-
-.primary {
   background: var(--text);
   color: var(--bg);
   border: 1px solid var(--text);
@@ -332,18 +321,6 @@ img {
   border-color: var(--sakura-ink);
   color: var(--bg);
   transform: translateY(-1px);
-}
-
-.secondary {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-}
-
-.secondary:hover {
-  border-color: var(--sakura-ink);
-  color: var(--sakura-ink);
-  background: var(--sakura-wash);
 }
 
 .hero-art {
@@ -1000,7 +977,6 @@ a.text-link:hover {
 
 /* Readable content and opaque media sit above the canvas. */
 .hero h1,
-.hero-links,
 .section-head,
 .project-card:nth-child(odd),
 .post-row:nth-child(odd),
